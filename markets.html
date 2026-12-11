@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LU2 Mo'To - Markets</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#EFEFEF;display:flex;justify-content:center}
+.phone{width:100%;max-width:430px;background:#FFFBEA;min-height:100vh;padding-bottom:80px}
+.header{background:#D94A2B;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+.brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#fff}
+.brand b{font-size:19px}.header-icons{font-size:22px}
+.content{padding:16px}.content h1{font-size:22px}.content p{font-size:13px;color:#777;margin-top:4px}
+.map img{width:100%;height:160px;object-fit:cover;border-radius:12px;margin:12px 0}
+
+/* HIGHLIGHTED SEARCH BOX */
+.search{background:#fff;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:999px;border:3px solid #D94A2B;box-shadow:0 0 0 4px rgba(217,74,43,0.15), 0 8px 20px rgba(217,74,43,0.25)}
+.search input{flex:1;border:none;outline:none;padding:8px;font-size:14px;background:transparent}
+.search button{background:#D94A2B;color:#fff;border:none;padding:9px 16px;border-radius:999px;font-weight:800;font-size:12px;cursor:pointer}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chips span{background:#fff;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700}.chips span.active{background:#D94A2B;color:#fff}
+.seller{background:#fff;border-radius:14px;padding:12px;display:flex;gap:12px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.seller img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.seller b{font-size:15px}.seller span{font-size:12px;color:#777;display:block;line-height:1.4}
+.badge{font-size:11px;background:#E8F5E9;color:#2E7D32;padding:3px 8px;border-radius:999px;font-weight:700;display:inline-block;margin-top:4px}
+.btn{border-radius:999px;padding:8px 14px;font-weight:700;text-decoration:none;display:inline-block;margin-top:8px;font-size:12px}
+.btn-red{background:#D94A2B;color:#fff}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+.bottom-nav a{text-decoration:none;color:#888

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LU2 Mo'To - Home</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#EFEFEF;display:flex;justify-content:center}
+  .phone{width:100%;max-width:430px;background:#FFFBEA;min-height:100vh;box-shadow:0 0 30px rgba(0,0,0,.2);padding-bottom:20px}
+  .header{background:#D94A2B;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
+  .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff}
+  .brand b{font-size:19px;letter-spacing:.5px}
+  .header-icons{display:flex;gap:14px;font-size:22px;cursor:pointer}
+  .header-icons a{color:#fff;text-decoration:none}
+  .hero{display:flex;gap:10px;align-items:center;padding:14px 16px;background:#F5E9D3}
+  .hero h1{font-size:19px;line-height:1.25;color:#1A1A1A;flex:1}
+  .hero img{width:52%;height:105px;object-fit:cover;border-radius:14px}
+  .search-row{display:flex;justify-content:flex-end;padding:8px 16px 0}
+  .search-btn{width:42px;height:42px;background:#9BC53D;border:none;border-radius:50%;font-size:20px;cursor:pointer}
+  .cats{display:flex;gap:8px;padding:12px 16px;flex-wrap:wrap}
+  .cats a{text-decoration:none;color:#333;font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;background:#fff}
+  .cats a.active{background:#D94A2B;color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 16px}
+  .card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);text-decoration:none;color:#222}
+  .card img{width:100%;height:78px;object-fit:cover}
+  .card-body{padding:8px}
+  .card-body b{font-size:12px;display:block}
+  .card-body span{font-size:11px;color:#555}
+  .price{font-size:12px;font-weight:800;color:#1A4D2E}
+  .market{margin:16px 16px 0;background:#E85D3D;border-radius:12px;padding:12px;color:#fff}
+  .market-top{display:flex;justify-content:space-between;align-items:center}
+  .market-top b{font-size:15px}
+  .market-top a{color:#fff;text-decoration:none;font-size:18px}
+  .market-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .market-item{background:#fff;color:#222;border-radius:10px;padding:8px;text-align:center}
+  .market-item img{width:100%;height:42px;object-fit:cover;border-radius:8px}
+  .market-item b{font-size:11px;display:block;margin-top:4px}
+  .market-item span{font-size:10px;color:#555}
+  .map-box{margin:16px 16px 0}
+  .map-box h3{font-size:14px;color:#555;margin-bottom:8px}
+  .map-box img{width:100%;height:160px;object-fit:cover;border-radius:12px;border:1px solid #ddd}
+  .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}
+  .bottom-nav a{text-decoration:none;color:#888;text-align:center;font-size:11px;font-weight:700}
+  .bottom-nav a.active{color:#D94A2B}
+  .bottom-nav span{display:block;font-size:20px}
+  .spacer{height:60px}
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <div class="header">
+    <a class="brand" href="index.html"><img src="logo.jpg" alt="LU2 Mo'To Logo"><b>LU2 MO'TO</b></a>
+    <div class="header-icons"><span>🔔</span><a href="delivery.html">☰</a></div>
+  </div>
+
+  <div class="hero">
+    <h1>COOK SMART<br>CHOOSE LOCAL<br>SPEND WISELY</h1>
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Filipino Food">
+  </div>
+
+<div style="padding:12px 16px 0">
+  <div onclick="location.href='recipes.html'" style="display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #D94A2B;border-radius:999px;padding:10px 14px;box-shadow:0 0 0 4px rgba(217,74,43,0.15), 0 8px 20px rgba(217,74,43,0.25);cursor:pointer">
+    <span style="font-size:20px">🔍</span>
+    <input placeholder="Search dish... Adobo, Fried Rice, Tapsilog..." style="flex:1;border:none;outline:none;font-size:14px;background:transparent" onclick="event.stopPropagation(); location.href='recipes.html'">
+    <span style="background:#D94A2B;color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800">SEARCH</span>
+  </div>
+  <p style="font-size:11px;color:#D94A2B;font-weight:700;margin:6px 0 0 8px">⭐ Try: Fried Rice • Champorado • Tapsilog</p>
+</div>
+  <div class="cats">
+    <a href="recipes.html" class="active">Breakfast</a>
+    <a href="recipes.html">Lunch</a>
+    <a href="recipes.html">Dinner</a>
+    <a href="recipes.html">Snacks</a>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="recipe.html">
+      <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&q=80" alt="Fried Rice">
+      <div class="card-body"><b>Fried Rice</b><span>Php 45.00</span><div class="price">⭐ 4.8</div></div>
+    </a>
+    <a class="card" href="recipe.html">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80" alt="Champorado">
+      <div class="card-body"><b>Champorado</b><span>Php 35.00</span><div class="price">⭐ 4.9</div></div>
+    </a>
+    <a class="card" href="recipe.html">
+      <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400&q=80" alt="Tapsilog">
+      <div class="card-body"><b>Tapsilog</b><span>Php 95.00</span><div class="price">⭐ 5.0</div></div>
+    </a>
+  </div>
+
+  <div class="market">
+    <div class="market-top"><b>Today's Market Price</b><a href="markets.html">→</a></div>
+    <div class="market-grid">
+      <a class="market-item" href="markets.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=300&q=80"><b>Cacao Tablea</b><span>Php 10.00</span></a>
+      <a class="market-item" href="markets.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=300&q=80"><b>Cucumber</b><span>Php 30.00</span></a>
+      <a class="market-item" href="markets.html" style="text-decoration:none"><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=300&q=80"><b>Eggs</b><span>Php 10.00</span></a>
+    </div>
+  </div>
+
+  <div class="map-box">
+  <h3>STORE NAVIGATION - MANDAUE CITY, CEBU</h3>
+  <iframe 
+    src="https://www.google.com/maps?q=Mandaue%20City%2C%20Cebu%2C%20Philippines&z=14&output=embed" 
+    style="width:100%;height:180px;border:0;border-radius:12px" 
+    loading="lazy">
+  </iframe>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+    <a href="https://www.google.com/maps/search/Mandaue+Public+Market+Cebu" target="_blank" style="flex:1;background:#fff;border:1px solid #ddd;color:#333;text-align:center;padding:8px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700">📍 Mandaue Market</a>
+    <a href="https://www.google.com/maps/search/Basak+Mandaue+City+Cebu" target="_blank" style="flex:1;background:#fff;border:1px solid #ddd;color:#333;text-align:center;padding:8px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700">📍 Basak</a>
+    <a href="https://www.google.com/maps/search/Casuntingan+Mandaue+City+Cebu" target="_blank" style="flex:1;background:#fff;border:1px solid #ddd;color:#333;text-align:center;padding:8px;border-radius:999px;text-decoration:none;font-size:12px;font-weight:700">📍 Casuntingan</a>
+  </div>
+
+  <div class="spacer"></div>
+</div>
+
+<div class="bottom-nav">
+  <a href="index.html" class="active"><span>🏠</span>Home</a>
+  <a href="recipes.html"><span>🍲</span>Recipes</a>
+  <a href="delivery.html"><span>🛒</span>Cart</a>
+  <a href="markets.html"><span>📍</span>Markets</a>
+  <a href="recipe.html"><span>👤</span>Profile</a>
+</div>
+
+</body>
+</html>
