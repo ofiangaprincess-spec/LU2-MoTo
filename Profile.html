@@ -62,3 +62,125 @@ input{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-to
       <input id="profileAddress" placeholder="Basak, Mandaue City">
       <label>Contact Number</label>
       <input id="profilePhone" placeholder="0917-123-4567">
+      <label>Budget Preference</label>
+      <input id="profileBudget" type="number" placeholder="e.g. 100 - pang-araw-araw na budget">
+      <button class="btn btn-green" onclick="saveProfile()">Save Profile</button>
+      <p id="saveMsg" style="font-size:12px;color:green;font-weight:700;text-align:center;margin-top:8px"></p>
+    </div>
+
+    <div class="box">
+      <h3>📦 My Orders</h3>
+      <div id="orderHistory"></div>
+      <a class="btn btn-red" href="delivery.html">Track My Delivery →</a>
+    </div>
+
+    <div class="box">
+      <h3>❤️ My Favorites</h3>
+      <div id="favList"></div>
+    </div>
+
+    <div class="box">
+      <h3>⚙️ Settings</h3>
+      <button class="btn btn-white" onclick="clearOrders()">🗑️ Clear Order History</button>
+      <button class="btn btn-white" onclick="logout()">🚪 Log Out / Reset Profile</button>
+      <a class="btn btn-white" href="index.html">🏠 Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="index.html"><span>🏠</span>Home</a>
+  <a href="recipes.html"><span>🍲</span>Recipes</a>
+  <a href="delivery.html"><span>🛒</span>Cart</a>
+  <a href="markets.html"><span>📍</span>Markets</a>
+  <a href="profile.html" class="active"><span>👤</span>Profile</a>
+</div>
+
+<script>
+// Load profile
+let profile = JSON.parse(localStorage.getItem('lu2_profile') || 'null') || {
+  name: 'Maria Santos',
+  address: 'Basak, Mandaue City, Cebu',
+  phone: '0917-123-4567',
+  budget: 100
+};
+let favorites = JSON.parse(localStorage.getItem('lu2_favorites') || '["Fried Rice","Champorado"]');
+let orderHistory = JSON.parse(localStorage.getItem('lu2_history') || '[]');
+let currentOrder = JSON.parse(localStorage.getItem('lu2_order') || 'null');
+
+function renderProfile(){
+  document.getElementById('displayName').textContent = profile.name;
+  document.getElementById('displayLocation').textContent = profile.address;
+  document.getElementById('profileName').value = profile.name;
+  document.getElementById('profileAddress').value = profile.address;
+  document.getElementById('profilePhone').value = profile.phone;
+  document.getElementById('profileBudget').value = profile.budget || '';
+
+  // Stats
+  const allOrders = [...orderHistory];
+  if(currentOrder) allOrders.unshift(currentOrder);
+  document.getElementById('statOrders').textContent = allOrders.length;
+  // Saved = estimate kung nag-missing only ka, nakatipid ka ng ~30%
+  const saved = allOrders.reduce((sum,o)=> sum + Math.round((o.subtotal||0)*0.3), 0);
+  document.getElementById('statSaved').textContent = '₱' + saved;
+  document.getElementById('statDishes').textContent = allOrders.length;
+
+  // Order History
+  const histBox = document.getElementById('orderHistory');
+  if(allOrders.length===0){
+    histBox.innerHTML = '<p style="font-size:13px;color:#777">No orders yet. <a href="recipes.html" style="color:#D94A2B;font-weight:700">Browse Recipes →</a></p>';
+  } else {
+    histBox.innerHTML = allOrders.map(o=>`
+      <div class="row"><span><b>${o.recipe||'Order'}</b><br><span style="font-size:11px;color:#999">${o.time||''} • ${o.orderId||''}</span></span><b>₱${(o.subtotal||0).toFixed(2)}</b></div>
+    `).join('');
+  }
+
+  // Favorites
+  document.getElementById('favList').innerHTML = favorites.map(f=>`
+    <div class="row"><span>🍲 ${f}</span><a href="recipes.html?q=${encodeURIComponent(f)}" style="color:#D94A2B;font-weight:700;text-decoration:none;font-size:12px">View →</a></div>
+  `).join('');
+}
+
+function saveProfile(){
+  profile.name = document.getElementById('profileName').value.trim() || profile.name;
+  profile.address = document.getElementById('profileAddress').value.trim() || profile.address;
+  profile.phone = document.getElementById('profilePhone').value.trim() || profile.phone;
+  profile.budget = document.getElementById('profileBudget').value || profile.budget;
+  localStorage.setItem('lu2_profile', JSON.stringify(profile));
+  document.getElementById('saveMsg').textContent = '✅ Profile saved!';
+  renderProfile();
+  setTimeout(()=> document.getElementById('saveMsg').textContent='', 2000);
+}
+
+function editProfile(){
+  document.getElementById('profileName').focus();
+  document.getElementById('saveMsg').textContent = 'Edit mo na, then press Save Profile.';
+}
+
+function clearOrders(){
+  if(confirm('Clear all order history?')){
+    localStorage.removeItem('lu2_order');
+    localStorage.removeItem('lu2_history');
+    localStorage.removeItem('lu2_step');
+    orderHistory = [];
+    currentOrder = null;
+    renderProfile();
+  }
+}
+
+function logout(){
+  if(confirm('Reset profile and orders?')){
+    localStorage.removeItem('lu2_profile');
+    localStorage.removeItem('lu2_order');
+    localStorage.removeItem('lu2_history');
+    localStorage.removeItem('lu2_step');
+    location.reload();
+  }
+}
+
+// Pag nag-place order sa delivery, i-save din sa history pag na-deliver na
+// (optional - para hindi mawala yung history)
+renderProfile();
+</script>
+</body>
+</html>
